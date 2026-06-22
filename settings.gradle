@@ -1,0 +1,9 @@
+rootProject.name = 'MutariMPP'
+
+include 'Model'
+include 'Persistence'
+include 'Services'
+include 'Networking'
+include 'RestServices'
+include 'Server'
+include 'Client'

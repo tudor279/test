@@ -1,0 +1,17 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':Model')
+    implementation project(':Services')
+    implementation project(':Networking')
+}
+
+application {
+    mainClass = 'org.example.client.ClientMain'
+}
+
+tasks.named('run') {
+    workingDir = rootProject.projectDir
+}

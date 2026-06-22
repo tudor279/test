@@ -1,0 +1,29 @@
+plugins {
+    id 'application'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom 'org.springframework.boot:spring-boot-dependencies:3.4.4'
+    }
+}
+
+dependencies {
+    implementation project(':Model')
+    implementation(project(':Persistence')) {
+        exclude group: 'ch.qos.logback'
+    }
+    implementation project(':Services')
+    implementation project(':Networking')
+    implementation project(':RestServices')
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+}
+
+application {
+    mainClass = 'org.example.server.ServerMain'
+}
+
+tasks.named('run') {
+    workingDir = rootProject.projectDir
+}
